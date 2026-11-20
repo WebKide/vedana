@@ -162,6 +162,7 @@
 
   var codeLightboxLastFocus = null;
   var codeLightboxEditMode = false;
+  var codeLightboxGrid = null;
 
   var sitemapTrigger =
     document.getElementById('sitemapTrigger');
@@ -1828,15 +1829,54 @@
     if (codeLightboxClose) codeLightboxClose.focus();
   }
 
+  function openGridLightbox(grid) {
+    if (!codeLightbox || !codeLightboxBody) return;
+
+    if (!codeLightboxGrid) {
+      codeLightboxGrid = document.createElement('div');
+      codeLightboxGrid.className = 'code-lightbox-grid';
+      codeLightboxBody.appendChild(codeLightboxGrid);
+    }
+
+    var clone = grid.cloneNode(true);
+
+    Array.prototype.forEach.call(clone.querySelectorAll('.gloss-tooltip-content'), function (n) {
+      n.remove();
+    });
+
+    codeLightboxGrid.innerHTML = '';
+    codeLightboxGrid.appendChild(clone);
+    codeLightboxGrid.hidden = false;
+
+    codeLightbox.classList.add('is-image-mode', 'is-grid-mode');
+    if (codeLightboxTitle) codeLightboxTitle.textContent = 'Visor de cuadrículas';
+    if (codeLightboxImage) { codeLightboxImage.hidden = true; codeLightboxImage.removeAttribute('src'); }
+    if (codeLightboxPre) codeLightboxPre.hidden = true;
+
+    _applyLightboxEditMode(false);
+
+    codeLightboxBody.scrollLeft = 0;
+    codeLightboxBody.scrollTop = 0;
+
+    codeLightboxLastFocus = document.activeElement;
+
+    codeLightbox.classList.add('is-open');
+    codeLightbox.inert = false;
+    document.documentElement.classList.add('code-lightbox-active');
+
+    if (codeLightboxClose) codeLightboxClose.focus();
+  }
+
   function closeCodeLightbox() {
     if (!codeLightbox) return;
 
     codeLightbox.classList.remove('is-open');
-    codeLightbox.classList.remove('is-image-mode');
+    codeLightbox.classList.remove('is-image-mode', 'is-grid-mode');
     codeLightbox.inert = true;
     document.documentElement.classList.remove('code-lightbox-active');
 
     if (codeLightboxCode) codeLightboxCode.textContent = '';
+    if (codeLightboxGrid) { codeLightboxGrid.hidden = true; codeLightboxGrid.innerHTML = ''; }
     if (codeLightboxImage) { codeLightboxImage.hidden = true; codeLightboxImage.removeAttribute('src'); }
     if (codeLightboxPre) codeLightboxPre.hidden = false;
     if (codeLightboxTitle) codeLightboxTitle.textContent = 'Pizarra Mágica';
@@ -2056,6 +2096,13 @@
       if (lightboxImg) {
         e.preventDefault();
         openImageLightbox(lightboxImg);
+        return;
+      }
+
+      var lightboxGrid = e.target.closest('.grid-table');
+      if (lightboxGrid) {
+        e.preventDefault();
+        openGridLightbox(lightboxGrid);
         return;
       }
 

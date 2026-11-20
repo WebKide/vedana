@@ -83,6 +83,7 @@
   --page-surround:    #0A0A0C; /* desktop gutter only, never seen on mobile */
   --code-bg:          #0B1017; /* code background */
   --lighbox-surround: rgba(10, 10, 12, 0.72);  /* lightbox code dark surround */
+  --danger:           #D32F2F; /* Deep Crimson for warning and danger elements */
 
   /* ---- Text ---- */
   --text:      #E0E0E0; /* Light Gray — article body, default UI text */
@@ -2691,3 +2692,228 @@ html {
   opacity: 1;
   transform: none;
 }
+
+/* ================================================================
+   GRID TABLES  (<pre><code> starting with --grid [--fill])
+   ================================================================ */
+
+.grid-table {
+  --grid-gap: 8px;
+  --grid-pad-y: 4px;   /* cell top/bottom padding (was 12px) */
+  --grid-blank: 0.5em; /* height of one empty line (was 1.4em) */
+  --grid-arrow: 22px;  /* long side of the orange arrows (was 28px) */
+  display: block;
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 24px 0;
+  padding: 16px;
+  overflow-x: auto;
+  cursor: zoom-in;
+  border: 1px solid var(--border-strong);
+  border-left: 2px solid var(--violet);
+  border-radius: var(--radius-sm);
+  -webkit-overflow-scrolling: touch;
+}
+
+.grid-blocks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--grid-gap) * 2);
+  width: max-content;
+  margin: 0 auto;
+}
+
+.grid-table.is-fill .grid-blocks {
+  width: 100%;
+  min-width: max-content;
+  align-items: stretch;
+}
+
+.grid-block { display: flex; flex-direction: column; }
+.grid-row   { display: flex; align-items: stretch; }
+.grid-row.is-joined { margin-top: -1px; }
+
+.grid-cell {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--grid-pad-y) 18px;
+  background: var(--panel-2);
+  border: 1px solid var(--muted-2);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.grid-table.is-fill .grid-cell { flex: 1 1 0; padding: calc(var(--grid-pad-y) * 1.75) 28px; }
+
+.grid-cell.sq-t { border-top-left-radius: 0;    border-top-right-radius: 0; }
+.grid-cell.sq-b { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.grid-cell.sq-l { border-top-left-radius: 0;    border-bottom-left-radius: 0;  margin-left: -1px; }
+.grid-cell.sq-r { border-top-right-radius: 0;   border-bottom-right-radius: 0; }
+.grid-cell.gap-l { margin-left: var(--grid-gap); }
+
+.grid-sep { height: var(--grid-gap); }
+.grid-sep-arrow { position: relative; height: var(--grid-arrow); }
+.grid-sep-arrow .grid-arrow { position: absolute; top: 0; transform: translateX(-50%); }
+
+.grid-arrow-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: calc(var(--grid-arrow) + 8px);
+}
+
+.grid-arrow {
+  fill: none;
+  stroke: var(--peach);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.grid-arrow-h { width: var(--grid-arrow); height: calc(var(--grid-arrow) * 0.571); }
+.grid-arrow-v { width: calc(var(--grid-arrow) * 0.571); height: var(--grid-arrow); }
+
+.grid-line {
+  min-height: 1.4em;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.85em;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: pre;
+}
+
+.grid-title {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.grid-bullet { color: var(--jade); }
+
+.grid-table .grid-hr,
+#content .grid-table .grid-hr {
+  width: calc(100% - 28px);
+  height: 1px;
+  margin: 8px 0;
+  border: 0;
+  background: var(--border-strong);
+}
+
+#content .grid-line .gloss-tooltip-content { white-space: normal; }
+
+/* ---- Grid in the lightbox (pan only, no copy) ---- */
+
+.code-lightbox.is-grid-mode .code-lightbox-body {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.code-lightbox.is-grid-mode .code-lightbox-copy-btn { display: none; }
+
+.code-lightbox-grid {
+  flex: 0 0 auto;
+  margin: auto;
+  color: var(--text);
+  font-family: var(--font-serif);
+  font-size: 16px;
+}
+
+.code-lightbox-grid .grid-table {
+  margin: 0;
+  overflow: visible;
+  cursor: grab;
+}
+
+/* ---- Grid child (box inside a parent cell) ---- */
+
+.grid-child {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--grid-gap);
+  margin-top: 12px;
+}
+
+.grid-table .grid-child .grid-cell {
+  padding: var(--grid-pad-y) 18px;
+  background: var(--bg);
+}
+
+/* ---- Grid empty slots (spacers) ---- */
+
+.grid-cell.is-empty { visibility: hidden; }
+
+.grid-row.has-empty .grid-cell { flex: 1 1 0; }
+
+/* ---- Grid without bounding box (--no-border) ---- */
+
+.grid-table.no-border {
+  padding: 2px;
+  border: 0;
+  border-radius: 0;
+}
+
+/* ---- Grid forced-square corners ("|.---.|") ---- */
+
+.grid-cell.sq-tl { border-top-left-radius: 0; }
+.grid-cell.sq-tr { border-top-right-radius: 0; }
+.grid-cell.sq-bl { border-bottom-left-radius: 0; }
+.grid-cell.sq-br { border-bottom-right-radius: 0; }
+.grid-line:empty { min-height: var(--grid-blank); }
+
+/* ---- Grid soft-wrap (--wrap): 95% of #content, text wraps inside cells ---- */
+
+.grid-table.is-wrap {
+  width: 95%;
+  margin: 24px auto;
+}
+
+.grid-table.is-wrap .grid-blocks {
+  width: 100%;
+  min-width: 0;
+  align-items: stretch;
+}
+
+.grid-table.is-wrap .grid-cell {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.grid-table.is-wrap .grid-line {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* Text-only block (--wrap): no box, centered pill, 12% --highlight-color by default */
+.grid-pill {
+  align-self: center;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 6px 18px;
+  border-radius: 999px;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.85em;
+  line-height: 1.4;
+  text-align: center;
+  background-image: linear-gradient(
+    color-mix(in srgb, var(--highlight-color, var(--peach)) 12%, transparent),
+    color-mix(in srgb, var(--highlight-color, var(--peach)) 12%, transparent)
+  );
+}
+
+/* Pill inside a cell (first lowercase line) */
+.grid-cell .grid-pill { margin-bottom: 6px; }
+
+/* Lightbox has no fixed width to take 95% of */
+.code-lightbox-grid .grid-table.is-wrap { width: max-content; }

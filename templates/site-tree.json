@@ -1,5 +1,5 @@
 {
-  "new": "peso-de-una-instruccion",
+  "new": "jaiva-dharma-04",
   "folders": [
     {
       "display": "Almanaque védico",
@@ -207,6 +207,12 @@
           "title": "03 — Las Ocupaciones Temporales Son Deficientes, Viciadas, Transitorias, y Deben Ser Rechazadas",
           "menu_label": "Capítulo 03",
           "path": "jaiva-dharma-i/jaiva-dharma-03.html"
+        },
+        {
+          "slug": "jaiva-dharma-04",
+          "title": "04 — La función eterna del alma es la devoción pura",
+          "menu_label": "Capítulo 04",
+          "path": "jaiva-dharma-i/jaiva-dharma-04.html"
         }
       ]
     },

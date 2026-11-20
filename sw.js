@@ -3,7 +3,7 @@
    Exception: change the number BEFORE the "." in SW_VERSION by hand to
    jump a major version; the generator only bumps the part after it. */
 
-const SW_VERSION = "jacaranda-dark-ui-v1.191";
+const SW_VERSION = "jacaranda-dark-ui-v1.194";
 
 // Versioned: replaced on every run. Holds the app shell + every template.
 const CORE_CACHE = "core-" + SW_VERSION;
@@ -87,6 +87,7 @@ const PRECACHE_URLS = [
   "templates/jaiva-dharma-i/jaiva-dharma-01.html",
   "templates/jaiva-dharma-i/jaiva-dharma-02.html",
   "templates/jaiva-dharma-i/jaiva-dharma-03.html",
+  "templates/jaiva-dharma-i/jaiva-dharma-04.html",
   "templates/jaiva-dharma-iii/jaiva-dharma-40.html",
   "templates/krsna-dasavatara/baladeva-tattva.html",
   "templates/krsna-dasavatara/choti-dipavali.html",
